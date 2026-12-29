@@ -186,4 +186,39 @@ SCENES.antlers=(c,W,H,t,s,p,q)=>{const X=W/2,e=ease(s),fl=(Math.sin(t*1.7)+Math.
   c.fillStyle='rgba(4,6,12,.3)';for(let i=230;i<460;i++)c.fillRect((r1[i]*W+(t*83*(i%7+1))%W)%W,(r2[i]*H+(t*71*(i%5+1))%H)%H,1.6,1.6);
   c.fillStyle=grad(c,H*.62,H,'rgba(7,10,17,0)','rgba(7,10,17,.8)','rgba(7,10,17,.97)');c.fillRect(0,H*.62,W,H*.38)};
 const m0=W=>Math.min(W*.42,172);
+/* HALLS: a yellow hallway with no end. Somebody's footprints press into the carpet, coming this way */
+SCENES.halls=(c,W,H,t,s,p,q)=>{const e=ease(s),X=W/2-p*16,V=312+q*6,hw=Math.min(W*.62,310)*(1+e*.25),fl=(Math.sin(t*1.3)+Math.sin(t*3.7)*.7>1.45)?.45+.4*Math.abs(Math.sin(t*41)):1;
+  const P=(x,y,z)=>[X+x*hw/z+p*10*(1/z-.3),V+y*300/z];           // z 1 = right here, big = far away
+  c.fillStyle='#0d0c05';c.fillRect(0,0,W,H);
+  const drift=(t*.12)%1,Z=[];for(let i=26;i>=0;i--)Z.push(.42+i*.62-0);
+  const sh=(z,k)=>{const f=cl(1.18-z*.058)*k*(.78+.22*fl);return f};
+  const tone=(r,g,b,f)=>`rgb(${r*f|0},${g*f|0},${b*f|0})`;
+  Z.forEach((z,i)=>{const n=z+.62,dark=e>0&&z>7-e*5.2?1-cl((z-(7-e*5.2))*.5)*.85:1,lit=(26-i)%3===0,L=sh(z,dark);
+    // ceiling, floor, walls for this slice
+    const a=P(-1,-1,z),b=P(1,-1,z),A=P(-1,-1,n),B=P(1,-1,n),d=P(-1,1.25,z),f=P(1,1.25,z),D=P(-1,1.25,n),F=P(1,1.25,n);
+    c.fillStyle=tone(196,186,128,L*.86);poly(c,[...a,...b,...B,...A]);
+    c.fillStyle=tone(38,74,58,L*1.02);poly(c,[...d,...f,...F,...D]);
+    c.fillStyle=tone(214,184,62,L*.95);poly(c,[...a,...A,...D,...d]);
+    c.fillStyle=tone(202,172,54,L*.9);poly(c,[...b,...B,...F,...f]);
+    // wallpaper stripes and a skirting board
+    for(const m of[-1,1]){c.fillStyle=`rgba(120,92,14,${.2*cl(1.3-z*.09)})`;for(let k=0;k<4;k++){const z1=z+k*.155,z2=z1+.05;poly(c,[...P(m,-1,z1),...P(m,-1,z2),...P(m,1.25,z2),...P(m,1.25,z1)])}
+      c.fillStyle=tone(120,98,34,L*.8);poly(c,[...P(m,1.12,z),...P(m,1.12,n),...P(m,1.25,n),...P(m,1.25,z)]);
+      // open doorways, one side then the other
+      if((26-i)%5===(m>0?1:3)&&z>1){c.fillStyle='rgba(16,13,4,.93)';poly(c,[...P(m,-.34,z+.1),...P(m,-.34,z+.52),...P(m,1.25,z+.52),...P(m,1.25,z+.1)])}}
+    // ceiling tiles and tubes
+    c.strokeStyle=`rgba(90,82,44,${.5*cl(1.2-z*.1)})`;c.lineWidth=1;c.beginPath();c.moveTo(...a);c.lineTo(...b);for(const x of[-.5,0,.5]){c.moveTo(...P(x,-1,z));c.lineTo(...P(x,-1,n))}c.stroke();
+    if(lit){const o=fl*(dark<.6?.05:1);c.fillStyle=`rgba(255,252,222,${o})`;poly(c,[...P(-.26,-1,z+.12),...P(.26,-1,z+.12),...P(.26,-1,z+.42),...P(-.26,-1,z+.42)]);if(z<8){const g=P(0,-1,z+.27);glow(c,g[0],g[1],230/z,'255,248,196',.4*o)}}
+  });
+  // footprints: each presses in, holds, and springs back, nearer every time
+  const step=1.05,N=9,T=t/step,k0=Math.floor(T),fr=T-k0;
+  for(let j=0;j<7;j++){const n=k0-j;if(n<0)continue;const w=((n%N)+N)%N,z=5.6-w*(.5+e*.05);if(z<.9)continue;if(j>w&&w!==((k0%N)+N)%N&&j>N)continue;
+    const age=j+fr,o=(age<.16?age/.16:1)*cl(1-(age-3)/3.6);if(o<=0||n%N>k0%N)continue;const m=n%2?1:-1,[x,y]=P(m*.13+.03,1.25,z),r=62/z;
+    c.save();c.translate(x,y);c.scale(1,.34);c.fillStyle=`rgba(4,14,10,${.86*o})`;c.beginPath();c.ellipse(0,r*.62,r*.36,r*.72,0,0,TAU);c.fill();c.beginPath();c.ellipse(0,-r*.95,r*.29,r*.44,0,0,TAU);c.fill();
+    c.strokeStyle=`rgba(150,206,172,${.42*o})`;c.lineWidth=Math.max(1,r*.06);c.beginPath();c.ellipse(0,r*.62,r*.4,r*.77,0,.1,Math.PI-.1);c.stroke();c.restore()}
+  // the camcorder that's watching
+  c.fillStyle='rgba(20,16,2,.1)';for(let y=0;y<H*.75;y+=4)c.fillRect(0,y,W,1.5);
+  const ty=((t*52)%(H*1.3))-60;c.fillStyle='rgba(255,255,230,.05)';c.fillRect(0,ty,W,34);
+  const mg=Math.max(26,W/2-300);c.font='30px "VT323",monospace';c.textBaseline='top';c.fillStyle='rgba(255,255,255,.88)';c.textAlign='left';const sec=11+Math.floor(t)%49;
+  if(t%1.4<.9){c.fillStyle='rgba(226,52,40,.95)';dot(c,mg+7,118,6.5)}c.fillStyle='rgba(255,255,255,.88)';c.fillText('REC',mg+22,103);c.textAlign='right';c.fillText('0:'+String(sec).padStart(2,'0'),W-mg,103);c.textAlign='left';
+  c.fillStyle=grad(c,H*.5,H,'rgba(13,12,4,0)','rgba(13,12,4,.78)','rgba(13,12,4,.97)');c.fillRect(0,H*.5,W,H*.5)};
 }

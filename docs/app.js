@@ -12,8 +12,8 @@ const cap=(n,a,b)=>Math.max(a,Math.min(b,n));
 const NUM='One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty'.split(' ');
 const chName=n=>'Chapter '+(NUM[n]||n+1);
 /* hue, saturation, lightness first and last chapter, lamp, mark, title face */
-const TONE={antlers:[216,26,14,4.5,'#e2c892','#d2503f','East Sea Dokdo'],deep:[188,66,15.5,4,'#f2d479','#ee6a4c','Saira Stencil One'],snow:[208,34,20,8,'#f3cf8a','#cfe3ee','Six Caps'],city:[232,52,16,6,'#7ee8ff','#ff6fac','Dela Gothic One'],lake:[224,40,16,6,'#f4e3b0','#b9c7ff','Caprasimo'],dawn:[215,16,14,9,'#dfe6ee','#ff5a76','Oswald'],space:[238,40,15,6,'#ffd2a8','#ff9a7a','Dela Gothic One'],forest:[162,45,13,5,'#ecf08a','#9fd0a0','Caprasimo']};
-const AMB={antlers:'amb/wind.mp3',deep:'audio/sea.mp3',snow:'amb/wind.mp3',city:'amb/rain.mp3',lake:'amb/lake.mp3',dawn:'amb/city.mp3',space:'amb/city.mp3',forest:'amb/wind.mp3'};
+const TONE={halls:[52,34,11.5,4,'#f0d873','#e2483a','VT323'],antlers:[216,26,14,4.5,'#e2c892','#d2503f','East Sea Dokdo'],deep:[188,66,15.5,4,'#f2d479','#ee6a4c','Saira Stencil One'],snow:[208,34,20,8,'#f3cf8a','#cfe3ee','Six Caps'],city:[232,52,16,6,'#7ee8ff','#ff6fac','Dela Gothic One'],lake:[224,40,16,6,'#f4e3b0','#b9c7ff','Caprasimo'],dawn:[215,16,14,9,'#dfe6ee','#ff5a76','Oswald'],space:[238,40,15,6,'#ffd2a8','#ff9a7a','Dela Gothic One'],forest:[162,45,13,5,'#ecf08a','#9fd0a0','Caprasimo']};
+const AMB={halls:'amb/hum.mp3',antlers:'amb/wind.mp3',deep:'audio/sea.mp3',snow:'amb/wind.mp3',city:'amb/rain.mp3',lake:'amb/lake.mp3',dawn:'amb/city.mp3',space:'amb/city.mp3',forest:'amb/wind.mp3'};
 let msgT;const say=(t,ms=4500)=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(msgT);msgT=setTimeout(()=>$('msg').hidden=true,ms)};
 
 /* what this device remembers */
