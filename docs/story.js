@@ -41,7 +41,7 @@ Normal paragraphs with a blank line between them.
 More story.
 
 Rules for the file:
-- cover is one of: deep (deep sea), snow, city (neon city), lake (moonlit lake), dawn (heist at sunrise), space, forest (dark woods), antlers (a deer that stands up on a dark road), halls (endless yellow hallway). Pick the closest.
+- cover is one of: deep (deep sea), snow, city (neon city), lake (moonlit lake), dawn (heist at sunrise), space, forest (dark woods), antlers (a deer that stands up on a dark road), halls (endless yellow hallway), porch (a front door in heavy snow at night). Pick the closest.
 - voice is one of: Heart, Bella, Sarah, Nicole (whispery), Emma (British), Michael, Fenrir, Puck, George (British).
 - If different people tell different chapters, give a chapter its own voice with a line like [voice: Michael] right under its title.
 - people lists everyone who talks, each with f, m or child.

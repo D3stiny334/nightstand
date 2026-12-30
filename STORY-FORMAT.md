@@ -31,7 +31,7 @@ Everything above `---` is optional except `title`.
 
 | Line | What it can be |
 |---|---|
-| cover | deep, snow, city, lake, dawn, space, forest, antlers, halls |
+| cover | deep, snow, city, lake, dawn, space, forest, antlers, halls, porch |
 | voice | Heart, Bella, Sarah, Nicole (whispery), Emma (British), Isabella (British), Michael, Fenrir, Puck, George (British), Fable (British), Lewis (British) |
 | pace | 0.7 (slow) to 1.3 (fast) |
 | audio | `built-in` means don't record it: the app's own narrator reads it live. Leave it out to have it recorded |

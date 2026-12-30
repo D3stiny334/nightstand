@@ -18,7 +18,7 @@ MODEL = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-fil
 SR = 24000
 VOICES = dict(heart='af_heart', bella='af_bella', nicole='af_nicole', sarah='af_sarah', aoede='af_aoede', kore='af_kore', emma='bf_emma',
               isabella='bf_isabella', michael='am_michael', fenrir='am_fenrir', puck='am_puck', onyx='am_onyx', george='bm_george', fable='bm_fable', lewis='bm_lewis')
-SCENES = ('deep', 'snow', 'city', 'lake', 'dawn', 'space', 'forest', 'antlers', 'halls')
+SCENES = ('deep', 'snow', 'city', 'lake', 'dawn', 'space', 'forest', 'antlers', 'halls', 'porch')
 NUM = 'One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty'.split()
 
 
